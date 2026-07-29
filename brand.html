@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Identity — JeeSun Technologies</title>
+<meta name="description" content="The JeeSun Technologies brand identity — logo, symbol, colour, typography, variations and mockups.">
+<link rel="icon" href="assets/logo/jeesun-favicon.png?v=3" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#10B981; --blue-2:#063A33; --cyan:#2DD4BF; --orange:#10C9A0;
+    --charcoal:#0F2A25; --graphite:#3B554F; --paper:#F6FBF9; --card:#fff; --line:#DBE9E4;
+    --sora:'Sora',system-ui,sans-serif; --ui:'Inter',system-ui,sans-serif; --mono:'Space Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{font-family:var(--ui);background:var(--paper);color:var(--charcoal);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:var(--sora);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:100%;max-width:1160px;margin-inline:auto;padding-inline:clamp(20px,5vw,56px)}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);font-weight:700}
+  section{padding-block:clamp(48px,7vw,96px)}
+  .sec-title{font-size:clamp(1.7rem,3.4vw,2.6rem);margin:.7rem 0 .5rem}
+  .sec-sub{color:var(--graphite);max-width:60ch;font-size:1.05rem}
+  .head{margin-bottom:2.6rem}
+
+  /* mark helpers */
+  .mark{display:block}
+  .lockup{display:inline-flex;align-items:center;gap:.55em}
+  .lockup .mark{width:1.15em;height:1.15em;flex:none}
+  .wordmark{font-family:var(--sora);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--charcoal)}
+  .wordmark .tld{color:var(--blue)}
+
+  /* topbar */
+  .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+    padding:.8rem clamp(20px,5vw,56px);background:rgba(246,248,252,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .topbar .lockup{font-size:1.35rem}
+  .topbar a.back{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--graphite)}
+  .topbar a.back:hover{color:var(--blue)}
+
+  /* hero */
+  .hero{background:radial-gradient(120% 90% at 80% -10%,rgba(45,212,191,.16),transparent 55%),
+        radial-gradient(90% 80% at 0% 110%,rgba(16,201,160,.10),transparent 60%),
+        linear-gradient(180deg,#063A33,#052923);color:#fff;text-align:center;border-radius:0 0 34px 34px;overflow:hidden}
+  .hero .big{width:min(210px,42vw);height:auto;margin:0 auto 1.6rem;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}
+  .hero h1{font-size:clamp(2.6rem,7vw,5rem);color:#fff}
+  .hero .tag{color:#9FD3C4;margin-top:1rem;font-size:clamp(1rem,2vw,1.3rem)}
+  .hero .eyebrow{color:var(--cyan)}
+  .pills{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:2rem}
+  .pill{border:1px solid rgba(255,255,255,.18);color:#BFE6D9;border-radius:999px;padding:.4em 1em;font-size:.82rem}
+
+  .grid{display:grid;gap:20px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.g4,.g3,.g2{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .swatchcard{padding:0}
+  .tile{aspect-ratio:4/3;display:grid;place-items:center;padding:20px}
+  .tile.dark{background:#0A1020}.tile.blue{background:#063A33}.tile.grid-bg{background:
+      linear-gradient(#e9f4f0 1px,transparent 1px),linear-gradient(90deg,#e9f4f0 1px,transparent 1px);background-size:16px 16px;background-color:#fff}
+  .cap{padding:.7rem 1rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--graphite);border-top:1px solid var(--line)}
+
+  /* symbol construction */
+  .construct{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+  @media(max-width:820px){.construct{grid-template-columns:1fr}}
+  .construct .stage{background:#fff;border:1px solid var(--line);border-radius:22px;aspect-ratio:1;display:grid;place-items:center;position:relative;
+    background-image:linear-gradient(#f0f4fa 1px,transparent 1px),linear-gradient(90deg,#f0f4fa 1px,transparent 1px);background-size:24px 24px}
+  .construct .stage svg{width:66%}
+  .meaning{display:flex;flex-direction:column;gap:1rem}
+  .meaning .row{display:flex;gap:.9rem;align-items:flex-start}
+  .meaning .dot{width:12px;height:12px;border-radius:50%;margin-top:7px;flex:none}
+  .meaning h4{font-family:var(--sora);font-size:1.05rem;margin-bottom:.1rem}
+  .meaning p{color:var(--graphite);font-size:.94rem}
+
+  /* colour swatches */
+  .sw{aspect-ratio:3/2;border-radius:16px 16px 0 0;display:flex;align-items:flex-end;padding:14px;color:#fff;font-family:var(--mono);font-size:.72rem}
+  .swwrap{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .swmeta{padding:.7rem .9rem}.swmeta b{font-family:var(--sora)}
+  .swmeta span{display:block;color:var(--graphite);font-size:.8rem;font-family:var(--mono)}
+
+  /* type */
+  .specimen{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
+  .specimen .scale{font-family:var(--sora);line-height:1;color:var(--charcoal)}
+  .glyphs{font-family:var(--sora);font-weight:700;font-size:1.6rem;letter-spacing:.04em;color:var(--graphite);word-break:break-word}
+
+  /* ===== MOCKUPS ===== */
+  .mock{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .scene{aspect-ratio:16/11;display:grid;place-items:center;padding:26px;position:relative;overflow:hidden}
+  .scene.g1{background:linear-gradient(135deg,#e6f5ef,#d6efe6)}
+  .scene.g2{background:linear-gradient(135deg,#e2f6f0,#e9f4f0)}
+  .scene.g3{background:linear-gradient(135deg,#e6f5ef,#d9f0e6)}
+  .scene.g4{background:linear-gradient(135deg,#063a33,#052923)}
+  .scene.g5{background:linear-gradient(135deg,#eef1f6,#e2e8f2)}
+
+  /* macbook */
+  .laptop{width:78%}
+  .laptop .lid{background:#0A1020;border:6px solid #10182b;border-radius:14px;padding:0;overflow:hidden;aspect-ratio:16/10}
+  .laptop .base{height:12px;background:linear-gradient(#c7cfdd,#9aa6bb);border-radius:0 0 12px 12px;width:112%;margin:-2px 0 0 -6%;position:relative}
+  .laptop .base::after{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:16%;height:4px;background:#7f8ba3;border-radius:0 0 6px 6px}
+  .screen-site{height:100%;background:linear-gradient(180deg,#063A33,#052923);display:flex;flex-direction:column}
+  .screen-site .bar{display:flex;align-items:center;gap:.4em;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .screen-site .bar .lockup{color:#fff;font-size:.8rem}
+  .screen-site .bar .lockup .tld{color:var(--cyan)}
+  .screen-site .body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 14px;gap:6px}
+  .screen-site .h{font-family:var(--sora);font-weight:800;color:#fff;font-size:1rem;line-height:1.05}
+  .screen-site .p{height:5px;width:60%;background:rgba(255,255,255,.22);border-radius:3px}
+  .screen-site .btn{margin-top:6px;align-self:flex-start;background:var(--orange);color:#3a1e00;font-size:.6rem;font-weight:700;padding:.35em .8em;border-radius:999px;font-family:var(--ui)}
+
+  /* iphone */
+  .phone{width:38%;aspect-ratio:9/19;background:#0b1020;border:7px solid #10182b;border-radius:30px;padding:0;overflow:hidden;box-shadow:0 24px 50px -18px rgba(11,32,80,.5);position:relative}
+  .phone .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:32%;height:14px;background:#10182b;border-radius:0 0 10px 10px;z-index:2}
+  .phone .app{height:100%;background:radial-gradient(120% 80% at 70% 0%,rgba(45,212,191,.25),transparent 55%),linear-gradient(180deg,#10B981,#063A33);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+  .phone .app .mark{width:40%}
+  .phone .app .nm{font-family:var(--sora);font-weight:800;color:#fff;font-size:1rem;letter-spacing:-.02em}
+
+  /* business card */
+  .bcard{width:74%;aspect-ratio:1.75/1;border-radius:12px;box-shadow:0 18px 40px -16px rgba(11,32,80,.4);position:relative;overflow:hidden}
+  .bcard.front{background:linear-gradient(140deg,#063A33,#123a8f);display:flex;align-items:center;justify-content:center}
+  .bcard.front .lockup{color:#fff;font-size:1.5rem}.bcard.front .lockup .tld{color:var(--cyan)}
+  .bcard.back{background:#fff;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between}
+  .bcard.back .top{display:flex;justify-content:space-between;align-items:flex-start}
+  .bcard.back .mark{width:26px}
+  .bcard.back .nm{font-family:var(--sora);font-weight:800;font-size:.8rem}
+  .bcard.back .role{color:var(--graphite);font-size:.6rem;font-family:var(--mono)}
+  .bcard.back .det{font-family:var(--mono);font-size:.54rem;color:var(--graphite);line-height:1.7}
+
+  /* glass wall */
+  .glass{width:80%;aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.15));
+    border:1px solid rgba(255,255,255,.6);backdrop-filter:blur(2px);display:grid;place-items:center;position:relative;box-shadow:inset 0 0 40px rgba(255,255,255,.4)}
+  .glass::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 45%,transparent 55%);border-radius:10px}
+  .glass .lockup{font-size:1.9rem;color:#063A33;position:relative}.glass .lockup .tld{color:var(--blue)}
+
+  /* id card */
+  .idc{width:44%;aspect-ratio:2/3;background:#fff;border-radius:14px;box-shadow:0 18px 40px -16px rgba(11,32,80,.4);overflow:hidden;display:flex;flex-direction:column}
+  .idc .top{background:linear-gradient(135deg,#10B981,#063A33);padding:12px;display:flex;align-items:center;gap:.4em}
+  .idc .top .lockup{color:#fff;font-size:.72rem}.idc .top .lockup .tld{color:var(--cyan)}
+  .idc .photo{width:52%;aspect-ratio:1;border-radius:50%;background:linear-gradient(#dfe7f4,#c4d0e6);margin:14px auto 8px;border:3px solid #e9f4f0}
+  .idc .who{text-align:center;font-family:var(--sora);font-weight:700;font-size:.8rem}
+  .idc .role2{text-align:center;color:var(--graphite);font-size:.6rem;font-family:var(--mono);margin-bottom:auto}
+  .idc .strip{background:var(--orange);height:8px;margin-top:8px}
+  .idc .barcode{height:20px;margin:8px 14px;background:repeating-linear-gradient(90deg,#0F2A25 0 2px,#fff 2px 4px)}
+
+  /* tshirt */
+  .tee{width:70%}
+  /* mug */
+  .mug{width:58%;aspect-ratio:1.25/1;position:relative;display:flex}
+  .mug .body{flex:1;background:linear-gradient(180deg,# fff,#f0f3f9);background:#fff;border:1px solid #e4e9f1;border-radius:10px 10px 14px 14px;display:grid;place-items:center;box-shadow:inset -18px 0 24px -18px rgba(0,0,0,.15)}
+  .mug .body .lockup{font-size:1.1rem;color:#063A33}.mug .body .lockup .tld{color:var(--blue)}
+  .mug .handle{width:22%;border:9px solid #e4e9f1;border-left:none;border-radius:0 40px 40px 0;margin:14% 0}
+
+  /* dashboard */
+  .dash{width:88%;aspect-ratio:16/10;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:60px 1fr;box-shadow:0 18px 40px -18px rgba(11,32,80,.35)}
+  .dash .side{background:#052923;display:flex;flex-direction:column;align-items:center;padding-top:12px;gap:14px}
+  .dash .side .mark{width:26px}
+  .dash .side .i{width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.12)}
+  .dash .side .i.on{background:var(--cyan)}
+  .dash .main{padding:12px}
+  .dash .main .row{display:flex;gap:8px;margin-bottom:8px}
+  .dash .kpi{flex:1;height:42px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(180deg,#fff,#f7f9fd);position:relative}
+  .dash .kpi::after{content:"";position:absolute;left:8px;top:8px;width:34%;height:6px;border-radius:3px;background:var(--blue)}
+  .dash .chart{height:90px;border:1px solid var(--line);border-radius:8px;background:
+     linear-gradient(180deg,rgba(16,185,129,.14),transparent);position:relative;overflow:hidden}
+  .dash .chart::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;
+     background:linear-gradient(90deg,var(--blue),var(--cyan));clip-path:polygon(0 80%,15% 60%,30% 70%,45% 40%,60% 52%,75% 25%,90% 40%,100% 20%,100% 100%,0 100%);opacity:.85}
+
+  /* website header mock */
+  .webhead{width:90%;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(11,32,80,.35)}
+  .webhead .chrome{display:flex;gap:6px;padding:9px 12px;background:#f2f5fa;border-bottom:1px solid var(--line)}
+  .webhead .chrome i{width:9px;height:9px;border-radius:50%;background:#cfd6e2}
+  .webhead .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+  .webhead .nav .lockup{font-size:1.15rem}
+  .webhead .nav .links{display:flex;gap:14px;color:var(--graphite);font-size:.72rem}
+  .webhead .nav .cta{background:var(--blue);color:#fff;font-size:.7rem;padding:.4em .9em;border-radius:999px}
+  .webhead .hero2{padding:22px 18px 30px;background:linear-gradient(180deg,#063A33,#052923)}
+  .webhead .hero2 .h{font-family:var(--sora);font-weight:800;color:#fff;font-size:1.15rem;max-width:16ch;line-height:1.05}
+  .webhead .hero2 .s{color:#9FD3C4;font-size:.72rem;margin-top:6px}
+
+  footer{background:#0A1020;color:#8B99B2;padding:36px 0;font-family:var(--mono);font-size:.78rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;align-items:center}
+  footer .lockup{color:#fff;font-size:1.1rem}footer .lockup .tld{color:var(--cyan)}
+  .dl{display:inline-flex;gap:.5em;align-items:center;background:var(--blue);color:#fff;padding:.6em 1.1em;border-radius:999px;font-family:var(--ui);font-weight:600;font-size:.85rem;margin-top:1.4rem}
+</style>
+</head>
+<body>
+
+<!-- reusable marks -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="jmark" viewBox="0 0 120 120"><image href="assets/logo/jeesun-logo.png" x="0" y="0" width="120" height="120"/></symbol>
+  <symbol id="jmark-mono" viewBox="0 0 120 120"><image href="assets/logo/jeesun-logo-ondark.png" x="0" y="0" width="120" height="120"/></symbol>
+  <symbol id="jmark-black" viewBox="0 0 120 120"><image href="assets/logo/jeesun-logo-black.png" x="0" y="0" width="120" height="120"/></symbol>
+  <symbol id="jtile" viewBox="0 0 120 120"><image href="assets/logo/jeesun-appicon.png" x="0" y="0" width="120" height="120"/></symbol>
+</defs></svg>
+
+<!-- topbar -->
+<header class="topbar">
+  <a href="index.html" class="lockup"><svg class="mark" viewBox="0 0 120 120"><use href="#jmark"/></svg><span class="wordmark">Jee<span class="tld">Sun</span></span></a>
+  <a href="index.html" class="back">← Back to site</a>
+</header>
+
+<!-- hero -->
+<section class="hero">
+  <div class="wrap">
+    <svg class="big" viewBox="0 0 120 120"><use href="#jmark-mono"/></svg>
+    <span class="eyebrow">Brand Identity</span>
+    <h1>JeeSun Technologies</h1>
+    <p class="tag">Empowering businesses through smart software.</p>
+    <div class="pills">
+      <span class="pill">Bold</span><span class="pill">Intelligent</span><span class="pill">Trustworthy</span>
+      <span class="pill">Premium</span><span class="pill">Future-focused</span><span class="pill">Minimal</span><span class="pill">Scalable</span>
+    </div>
+  </div>
+</section>
+
+<!-- the symbol -->
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">The Symbol</span>
+      <h2 class="sec-title">One mark. Built to be drawn from memory.</h2>
+      <p class="sec-sub">A bold, interlocking <b>triangular crest</b> — angular blades locked around a central spear that rises to a point at the top and drives downward to a sharp apex. It reads as strength, precision and forward momentum: a mark with the presence of a shield and the edge of a modern tech brand.</p>
+    </div>
+    <div class="construct">
+      <div class="stage"><svg viewBox="0 0 120 120"><use href="#jmark"/></svg></div>
+      <div class="meaning">
+        <div class="row"><span class="dot" style="background:var(--blue)"></span><div><h4>Strength &amp; trust</h4><p>The shield-like triangle signals stability and protection — a company you can build on.</p></div></div>
+        <div class="row"><span class="dot" style="background:var(--cyan)"></span><div><h4>Precision &amp; intelligence</h4><p>Interlocking blades cut with engineered exactness — sharp, deliberate, technical.</p></div></div>
+        <div class="row"><span class="dot" style="background:var(--orange)"></span><div><h4>Momentum &amp; ambition</h4><p>The central spear thrusts up and down at once — energy, drive and forward progress.</p></div></div>
+        <div class="row"><span class="dot" style="background:var(--charcoal)"></span><div><h4>One colour, any surface</h4><p>Monochrome by design — renders in brand blue, solid black or reversed white, from a favicon to a signboard.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- logo variations -->
+<section style="background:var(--card);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Logo System</span>
+      <h2 class="sec-title">Ten variations, one identity.</h2>
+      <p class="sec-sub">Every context is covered — from a 16px favicon to an office signboard — while staying unmistakably JeeSun.</p>
+    </div>
+
+    <div class="grid g4">
+      <!-- 1 full / primary light -->
+      <div class="card"><div class="tile grid-bg"><span class="lockup" style="font-size:1.8rem"><svg class="mark" viewBox="0 0 120 120"><use href="#jmark"/></svg><span class="wordmark">Jee<span class="tld">Sun</span></span></span></div><div class="cap">01 · Primary — light</div></div>
+      <!-- 2 dark background -->
+      <div class="card"><div class="tile dark"><span class="lockup" style="font-size:1.8rem"><svg class="mark" viewBox="0 0 120 120"><use href="#jmark"/></svg><span class="wordmark" style="color:#fff">Jee<span class="tld" style="color:var(--cyan)">Sun</span></span></span></div><div class="cap">02 · Primary — dark</div></div>
+      <!-- 3 horizontal -->
+      <div class="card"><div class="tile"><span class="lockup" style="font-size:1.55rem"><svg class="mark" viewBox="0 0 120 120"><use href="#jmark"/></svg><span class="wordmark">Jee<span class="tld">Sun</span></span></span></div><div class="cap">03 · Horizontal lockup</div></div>
+      <!-- 4 vertical -->
+      <div class="card"><div class="tile"><span style="display:flex;flex-direction:column;align-items:center;gap:.4em"><svg class="mark" viewBox="0 0 120 120" style="width:52px"><use href="#jmark"/></svg><span class="wordmark" style="font-size:1.35rem">Jee<span class="tld">Sun</span></span></span></div><div class="cap">04 · Vertical lockup</div></div>
+
+      <!-- 5 icon only -->
+      <div class="card"><div class="tile grid-bg"><svg class="mark" viewBox="0 0 120 120" style="width:72px"><use href="#jmark"/></svg></div><div class="cap">05 · Icon only</div></div>
+      <!-- 6 mono black -->
+      <div class="card"><div class="tile"><span class="lockup" style="font-size:1.6rem;color:#111"><svg class="mark" viewBox="0 0 120 120" style="color:#111"><use href="#jmark-black"/></svg><span class="wordmark" style="color:#111">JeeSun</span></span></div><div class="cap">06 · Monochrome black</div></div>
+      <!-- 7 mono white -->
+      <div class="card"><div class="tile dark"><span class="lockup" style="font-size:1.6rem;color:#fff"><svg class="mark" viewBox="0 0 120 120" style="color:#fff"><use href="#jmark-mono"/></svg><span class="wordmark" style="color:#fff">JeeSun</span></span></div><div class="cap">07 · Monochrome white</div></div>
+      <!-- 8 app icon -->
+      <div class="card"><div class="tile blue"><svg viewBox="0 0 120 120" style="width:82px;border-radius:20px"><use href="#jtile"/></svg></div><div class="cap">08 · App icon</div></div>
+
+      <!-- 9 favicon sizes -->
+      <div class="card"><div class="tile grid-bg"><span style="display:flex;align-items:flex-end;gap:14px">
+        <svg viewBox="0 0 120 120" style="width:48px;border-radius:11px"><use href="#jtile"/></svg>
+        <svg viewBox="0 0 120 120" style="width:32px;border-radius:8px"><use href="#jtile"/></svg>
+        <svg viewBox="0 0 120 120" style="width:16px;border-radius:4px"><use href="#jtile"/></svg>
+      </span></div><div class="cap">09 · Favicon — 48 / 32 / 16</div></div>
+      <!-- 10 reverse on brand -->
+      <div class="card"><div class="tile blue"><span class="lockup" style="font-size:1.7rem"><svg class="mark" viewBox="0 0 120 120" style="color:#fff"><use href="#jmark-mono"/></svg><span class="wordmark" style="color:#fff">JeeSun</span></span></div><div class="cap">10 · Reversed on brand blue</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- colour -->
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Colour</span>
+      <h2 class="sec-title">Trust, technology, optimism.</h2>
+      <p class="sec-sub">Deep royal blue leads; electric cyan energises; sunrise orange sparks. Charcoal and graphite carry the text; white gives it room to breathe.</p>
+    </div>
+    <div class="grid g3">
+      <div class="swwrap"><div class="sw" style="background:#10B981">PRIMARY</div><div class="swmeta"><b>Deep Royal Blue</b><span>#10B981 · rgb(21,94,239)</span></div></div>
+      <div class="swwrap"><div class="sw" style="background:#2DD4BF;color:#062a3a">SECONDARY</div><div class="swmeta"><b>Electric Cyan</b><span>#2DD4BF · rgb(0,184,255)</span></div></div>
+      <div class="swwrap"><div class="sw" style="background:#10C9A0;color:#3a1e00">ACCENT</div><div class="swmeta"><b>Sunrise Orange</b><span>#10C9A0 · rgb(255,138,0)</span></div></div>
+      <div class="swwrap"><div class="sw" style="background:#0F2A25">NEUTRAL</div><div class="swmeta"><b>Charcoal</b><span>#0F2A25 · text &amp; ink</span></div></div>
+      <div class="swwrap"><div class="sw" style="background:#3B554F">NEUTRAL</div><div class="swmeta"><b>Graphite</b><span>#3B554F · secondary text</span></div></div>
+      <div class="swwrap"><div class="sw" style="background:#F6FBF9;color:#0F2A25;border-bottom:1px solid var(--line)">NEUTRAL</div><div class="swmeta"><b>White / Mist</b><span>#FFFFFF · #F6FBF9</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- typography -->
+<section style="background:var(--card);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Typography</span>
+      <h2 class="sec-title">A bold geometric voice.</h2>
+      <p class="sec-sub">The wordmark and headlines are set in a geometric sans in the family of Google Sans / Circular / SF Pro. Body and UI text stay clean and highly legible.</p>
+    </div>
+    <div class="grid g2">
+      <div class="specimen">
+        <div style="font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:10px">Display / Wordmark — Sora</div>
+        <div class="scale" style="font-size:3.4rem;font-weight:800">JeeSun</div>
+        <div class="scale" style="font-size:1.6rem;font-weight:700;margin-top:8px">Aa Bb Cc Dd Ee</div>
+        <div class="glyphs" style="margin-top:14px">A B C D E F G H I J K L M<br>N O P Q R S T U V W X Y Z<br>0 1 2 3 4 5 6 7 8 9</div>
+      </div>
+      <div class="specimen">
+        <div style="font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:10px">Text / UI — Inter</div>
+        <p style="font-size:1.15rem;font-weight:600;color:var(--charcoal)">Intelligent software, engineered for how the world actually works.</p>
+        <p style="color:var(--graphite);margin-top:10px">The quick brown fox jumps over the lazy dog. Regular and medium weights keep interfaces calm, scannable and trustworthy at every size — from dense data tables to marketing headlines.</p>
+        <p style="font-family:var(--mono);font-size:.8rem;color:var(--graphite);margin-top:12px">Space Mono · labels &amp; data · 0123456789</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- mockups -->
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">In the Wild</span>
+      <h2 class="sec-title">How it feels on everything.</h2>
+      <p class="sec-sub">The identity scales from a phone splash to an office wall without losing itself. (Vector mockups — swap in photography when you shoot the real thing.)</p>
+    </div>
+
+    <div class="grid g2">
+      <!-- macbook -->
+      <div class="mock"><div class="scene g1">
+        <div class="laptop">
+          <div class="lid"><div class="screen-site">
+            <div class="bar"><span class="lockup"><svg class="mark" viewBox="0 0 120 120"><use href="#jmark"/></svg><span class="wordmark">Jee<span class="tld">Sun</span></span></span></div>
+            <div class="body"><div class="h">Smart software for every counter.</div><div class="p"></div><div class="btn">Book a demo</div></div>
+          </div></div><div class="base"></div>
+        </div>
+      </div><div class="cap">MacBook · website</div></div>
+
+      <!-- iphone -->
+      <div class="mock"><div class="scene g2">
+        <div class="phone"><div class="notch"></div><div class="app"><svg class="mark" viewBox="0 0 120 120"><use href="#jmark-mono"/></svg><span class="nm">JeeSun</span></div></div>
+      </div><div class="cap">iPhone · app splash</div></div>
+
+      <!-- website header -->
+      <div class="mock"><div class="scene g5">
+        <div class="webhead">
+          <div class="chrome"><i></i><i></i><i></i></div>
+          <div class="nav"><span class="lockup"><svg class="mark" viewBox="0 0 120 120"><use href="#jmark"/></svg><span class="wordmark">Jee<span class="tld">Sun</span></span></span><span class="links"><span>Products</span><span>Platform</span><span>Pricing</span></span><span class="cta">Get started</span></div>
+          <div class="hero2"><div class="h">Billing &amp; management, engineered.</div><div class="s">Trusted by teams that never stop.</div></div>
+        </div>
+      </div><div class="cap">Website · header</div></div>
+
+      <!-- dashboard -->
+      <div class="mock"><div class="scene g5">
+        <div class="dash">
+          <div class="side"><svg class="mark" viewBox="0 0 120 120"><use href="#jtile"/></svg><div class="i on"></div><div class="i"></div><div class="i"></div><div class="i"></div></div>
+          <div class="main"><div class="row"><div class="kpi"></div><div class="kpi"></div><div class="kpi"></div></div><div class="chart"></div></div>
+        </div>
+      </div><div class="cap">Software · dashboard</div></div>
+
+      <!-- business card front+back -->
+      <div class="mock"><div class="scene g1" style="gap:14px;flex-direction:row;display:flex">
+        <div class="bcard front"><span class="lockup"><svg class="mark" viewBox="0 0 120 120" style="color:#fff"><use href="#jmark-mono"/></svg><span class="wordmark" style="color:#fff">Jee<span class="tld">Sun</span></span></span></div>
+        <div class="bcard back"><div class="top"><div><div class="nm">Aravind Gopal</div><div class="role">Founder &amp; CEO</div></div><svg class="mark" viewBox="0 0 120 120"><use href="#jmark"/></svg></div><div class="det">aravind@jeesuntech.com<br>+91 98765 43210<br>jeesuntech.com</div></div>
+      </div><div class="cap">Business card · front &amp; back</div></div>
+
+      <!-- office glass -->
+      <div class="mock"><div class="scene g2">
+        <div class="glass"><span class="lockup"><svg class="mark" viewBox="0 0 120 120"><use href="#jmark"/></svg><span class="wordmark">Jee<span class="tld">Sun</span></span></span></div>
+      </div><div class="cap">Office · glass wall</div></div>
+
+      <!-- id card -->
+      <div class="mock"><div class="scene g1">
+        <div class="idc">
+          <div class="top"><svg class="mark" viewBox="0 0 120 120" style="color:#fff"><use href="#jmark-mono"/></svg><span class="wordmark" style="color:#fff;font-size:.8rem">JeeSun</span></div>
+          <div class="photo"></div><div class="who">Priya Ramesh</div><div class="role2">Product Engineer</div>
+          <div class="barcode"></div><div class="strip"></div>
+        </div>
+      </div><div class="cap">Employee · ID card</div></div>
+
+      <!-- tshirt -->
+      <div class="mock"><div class="scene g4">
+        <svg class="tee" viewBox="0 0 200 180">
+          <path d="M60 20 L40 34 L20 60 L38 74 L48 64 L48 160 L152 160 L152 64 L162 74 L180 60 L160 34 L140 20 L120 30 Q100 46 80 30 Z" fill="#12203c" stroke="#24344f" stroke-width="2"/>
+          <g transform="translate(84,64) scale(.28)"><use href="#jmark-mono"/></g>
+          <text x="118" y="80" font-family="Sora,sans-serif" font-weight="800" font-size="15" fill="#fff">JeeSun</text>
+        </svg>
+      </div><div class="cap">Apparel · T-shirt</div></div>
+
+      <!-- mug -->
+      <div class="mock"><div class="scene g3">
+        <div class="mug"><div class="body"><span class="lockup"><svg class="mark" viewBox="0 0 120 120"><use href="#jmark"/></svg><span class="wordmark">Jee<span class="tld">Sun</span></span></span></div><div class="handle"></div></div>
+      </div><div class="cap">Merch · coffee mug</div></div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="lockup"><svg class="mark" viewBox="0 0 120 120"><use href="#jmark"/></svg><span class="wordmark">Jee<span class="tld">Sun</span></span></span>
+    <span>© <span id="yr">2026</span> JeeSun Technologies Pvt. Ltd — brand identity</span>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
