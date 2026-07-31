@@ -4,7 +4,7 @@
    ============================================================ */
 
 /* ---------- Fonts ---------- */
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap');
 
 /* ---------- Tokens ---------- */
 :root {
@@ -20,15 +20,15 @@
   --line-soft:  #EAF3EF;
 
   /* brand + signature accents */
-  --brand:      #10B981;   /* emerald */
-  --brand-2:    #0E9E92;   /* teal    */
-  --saffron:    #10C9A0;   /* bright emerald-teal (accent) */
-  --saffron-2:  #2FE0B4;
+  --brand:      #16BD9A;   /* soft mint (home-page green) */
+  --brand-2:    #2BD4B0;
+  --saffron:    #16BD9A;   /* soft mint (accent = buttons + Sun) */
+  --saffron-2:  #2BD4B0;
   --saffron-ink:#06715A;
 
   /* product hues (palette-aligned) */
-  --school:     #10B981;
-  --jewel:      #0E9E92;
+  --school:     #16BD9A;
+  --jewel:      #12A88A;
   --market:     #2DD4BF;
 
   /* semantic */
@@ -159,9 +159,9 @@ h1,h2,h3,h4 { font-family: var(--display); font-weight: 700; line-height: 1.02; 
   will-change: transform; white-space: nowrap;
 }
 .btn svg { width: 1.05em; height: 1.05em; }
-.btn-primary { background: var(--brand); color: #ffffff; box-shadow: 0 8px 24px -10px rgba(16,185,129,.8); }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -12px rgba(16,185,129,.9); }
-.btn-accent { background: var(--saffron); color: #06231C; box-shadow: 0 8px 24px -8px rgba(16,201,160,.65); }
+.btn-primary { background: var(--brand); color: #04231C; box-shadow: 0 8px 24px -10px rgba(22,189,154,.8); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -12px rgba(22,189,154,.9); }
+.btn-accent { background: var(--saffron); color: #04231C; box-shadow: 0 8px 24px -8px rgba(22,189,154,.6); }
 .btn-accent:hover { transform: translateY(-2px); background: var(--saffron-2); }
 .btn-ghost { border: 1.5px solid var(--line); color: var(--ink); }
 .btn-ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
@@ -192,7 +192,8 @@ h1,h2,h3,h4 { font-family: var(--display); font-weight: 700; line-height: 1.02; 
 }
 .nav.scrolled { padding-block: .6rem; box-shadow: 0 20px 44px -22px rgba(6,58,51,.6); }
 .brand { display: flex; align-items: center; gap: .68rem; font-family: var(--display); font-weight: 800; font-size: 1.32rem; letter-spacing: -.015em; color: var(--ink); }
-.brand .wsun { background: linear-gradient(115deg, #10B981, #0C9A8E); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand .wsun { color: var(--saffron); }
+.brand .wj { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 700; font-size: 1.18em; letter-spacing: 0; padding-right: .015em; }
 .brand-mark {
   width: 40px; height: 40px; border-radius: 12px; flex: none; display: block;
   box-shadow: 0 5px 16px -6px rgba(6,42,37,.5), 0 0 0 1px rgba(6,42,37,.06);
