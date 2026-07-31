@@ -193,7 +193,7 @@ h1,h2,h3,h4 { font-family: var(--display); font-weight: 700; line-height: 1.02; 
 .nav.scrolled { padding-block: .6rem; box-shadow: 0 20px 44px -22px rgba(6,58,51,.6); }
 .brand { display: flex; align-items: center; gap: .68rem; font-family: var(--display); font-weight: 800; font-size: 1.32rem; letter-spacing: -.015em; color: var(--ink); }
 .brand .wsun { color: var(--saffron); }
-.brand .wj { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 700; font-size: 1.18em; letter-spacing: 0; padding-right: .015em; }
+.brand .wj, .brand .wsc { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; font-style: normal; font-weight: 700; font-size: 1.16em; letter-spacing: 0; }
 .brand-mark {
   width: 40px; height: 40px; border-radius: 12px; flex: none; display: block;
   box-shadow: 0 5px 16px -6px rgba(6,42,37,.5), 0 0 0 1px rgba(6,42,37,.06);
