@@ -36,11 +36,11 @@
   --warn:       #F59E0B;
 
   /* surfaces on deep-teal hero band (constant regardless of theme) */
-  --band:       #063A33;
-  --band-2:     #0A5A50;
+  --band:       #0C7A68;
+  --band-2:     #109A80;
   --band-line:  rgba(255,255,255,0.14);
   --band-paper: #E4F5EF;
-  --band-stone: #8FC4B8;
+  --band-stone: #CBE8DC;
 
   /* shape + motion */
   --r-sm: 8px;
@@ -138,6 +138,7 @@ h1,h2,h3,h4 { font-family: var(--display); font-weight: 700; line-height: 1.02; 
 }
 :root[data-theme="dark"] .eyebrow, @media (prefers-color-scheme: dark){ .eyebrow{ color: var(--saffron-2);} }
 .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .6; }
+.hero .eyebrow { color: #0A1210; }
 .lead { font-size: clamp(1.05rem, 1.6vw, 1.28rem); color: var(--ink-soft); max-width: 60ch; }
 .h-xl { font-size: clamp(2.6rem, 7vw, 5.6rem); }
 .h-lg { font-size: clamp(2rem, 4.6vw, 3.4rem); }
