@@ -69,6 +69,23 @@ Product claims on this site are deliberately limited to what the three repos act
 
 If a repo gains one of these, update the matching page and this list together.
 
+### Screenshots
+
+`assets/screens/*.webp` are real captures of the three applications, four per
+product, shown in the "Inside the app" section of each product page. They were
+taken from each app running locally on demonstration data, so no customer,
+student or shop appearing in them is real:
+
+| Product | Shop / school shown | Screens |
+|---|---|---|
+| School | Sri Velan Matriculation School | dashboard, fees, examinations, accounting |
+| Jewellery | JS Jewellers | dashboard, rate master, GST filing, tagging |
+| Textile | Demo Textiles | dashboard, counter billing, barcodes, the same bill in Tamil |
+
+Captured at 1280px wide and saved as WebP (~48 KB each, 600 KB for all twelve).
+When a screen changes in a product, recapture it at the same width and keep the
+caption beside it true.
+
 ## Before you go live — customise these
 
 - **Contact details:** replace `hello@jeesuntech.com` and `+91 98765 43210` (in every page footer + the contact section).
