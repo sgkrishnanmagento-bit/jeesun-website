@@ -6,7 +6,7 @@ Marketing website for **JeeSun Technologies Pvt. Ltd**, showcasing three flagshi
 
 | Page | Product | Source repo |
 | --- | --- | --- |
-| `school-management.html` | **School Management System** — 26 modules: admissions, students, teachers, employees, attendance, academics, timetable, examinations, homework, LMS, fees, accounting, payroll, library, hostel, transport, inventory, communication, leave, events, certificates, alumni, reports, parent portal, users & roles | `JeeSun-SMS` |
+| `school-management.html` | **School Management System** — 24 modules: admissions, students, teachers, employees, attendance, academics, timetable, examinations, homework, LMS, fees, accounting, payroll, library, hostel, transport, inventory, communication, leave, events, certificates, alumni, reports, parent portal, users & roles | `JeeSun-SMS` |
 | `jewellery-billing.html` | **Jewellery Billing & Inventory System** — purity-wise rate master and history, making-charge master, counter calculator, sales/purchases/returns, tagging and stock verification, full ledgers, GST filing (GSTR-1, GSTR-3B, HSN), 8 exportable reports | `js-jewellery` |
 | `textile-shop-management.html` | **Textile Shop Management** — bilingual (தமிழ்/English) GST billing: counter POS, returns and exchange, sizes and colours, barcodes and labels, weighted-average stock costing, purchases, outstanding, expenses, reports | `textile-shop-management` |
 
