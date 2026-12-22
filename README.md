@@ -105,10 +105,10 @@ banner is courtesy, not obligation — delete it if you prefer.
 
 | File | Shows | Pexels ID |
 |---|---|---|
-| `banner-home.webp` | Shopkeeper behind the counter of a general store | 35317008 |
-| `banner-school.webp` | Teacher with pupils in a classroom | 22616347 |
-| `banner-jewellery.webp` | Jeweller at the counter of a jewellery shop | 11179276 |
-| `banner-textile.webp` | Cloth merchant showing a saree to a customer | 40841172 |
+| `banner-home.webp` |  Shop owner in her own stocked store | 6949788 |
+| `banner-school.webp` | Schoolgirls in uniform during a lesson | 3231358 |
+| `banner-jewellery.webp` | A gold necklace being fastened for a customer | 8396325 |
+| `banner-textile.webp` | Cloth merchant among his sarees | 40841168 |
 
 They are stock, not your customers. If you can photograph a real client shop —
 with their written permission — swap these out: same filenames, 1600×700, WebP
