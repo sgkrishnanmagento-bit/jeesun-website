@@ -35,11 +35,11 @@ jeesun-website/
         ├── jeesun-logo-source.png   # Honest copy of the original
         ├── jeesun-logo.png          # Crest, charcoal, transparent bg
         ├── jeesun-logo-white.png    # Crest, white (for dark backgrounds)
-        ├── jeesun-logo-blue.png     # Crest, brand blue
+        ├── jeesun-logo-blue.png     # Crest, pre-lemon blue (kept for history; unused)
         ├── jeesun-logo-lemon.png    # Crest, lemon gradient, transparent bg
         ├── jeesun-appicon-lemon.png # Lemon crest on near-black squircle — the nav/footer mark
         ├── jeesun-favicon-lemon.png # Favicon
-        ├── jeesun-appicon.png       # Previous mint-on-dark tile (kept; still used by brand.html)
+        ├── jeesun-appicon.png       # Previous mint-on-dark tile (kept for history; no page uses it)
         ├── jeesun-favicon.png       # Previous favicon
         ├── process_logo.py          # Original variant builder (hard-coded Mac path)
         └── make_lemon.py            # Builds the three lemon marks from jeesun-logo-source.png
@@ -120,5 +120,5 @@ at quality ~76, and nothing else needs to change.
 - **Contact form:** currently client-side only (shows a confirmation, doesn't send). Wire `#demo-form` in `index.html` to your email service, Google Form, or CRM.
 - **Pricing:** the plan prices are illustrative placeholders — set your real figures. The *contents* of each tier now follow the real module boundaries, so only the numbers need changing.
 - **Office address:** the footer and contact block both say only "Tamil Nadu, India". Put the real registered address in.
-- **`brand.html`:** still documents the old mint/blue system. It needs updating to the lemon palette and the lemon marks.
+- **`brand.html`:** rebuilt in lemon. Its swatch names, HEX and RGB are generated from the design system's `tokens/color.json`, so they cannot drift from the stylesheet again.
 - **Domain / SEO:** update `<title>` and `<meta description>` per page as needed.

@@ -28,10 +28,10 @@
   --accent-ink: #8A6E00;   /* text-safe lemon: use wherever the accent is type */
 
   /* product hues — dark enough to be read as text on paper */
-  --school:     #A3860A;
-  --jewel:      #8C7B1E;
-  --market:     #7D8A1C;
-  --textile:    #7D8A1C;
+  --school:     #8C7309;
+  --jewel:      #86751D;
+  --market:     #717C19;
+  --textile:    #717C19;
 
   /* dark slab — stays dark in both themes (contact aside, CTA band) */
   --slab:       #2B2914;
@@ -105,7 +105,7 @@
 :root[data-theme="light"] {
   --paper:#FFFEF6; --paper-2:#FDF7DC; --card:#FFFFFF; --ink:#2B2914; --ink-soft:#55533A;
   --stone:#86846B; --stone-2:#BEBB9D; --line:#EFEACE; --line-soft:#FAF7E6;
-  --accent-ink:#8A6E00; --school:#A3860A; --jewel:#8C7B1E; --market:#7D8A1C; --textile:#7D8A1C;
+  --accent-ink:#8A6E00; --school:#8C7309; --jewel:#86751D; --market:#717C19; --textile:#717C19;
   --band:#FDF4C6; --band-2:#FBEDAE; --band-line:rgba(51,46,14,.14); --band-paper:#332E0E; --band-stone:#6E6632;
   --shadow-sm:0 1px 2px rgba(23,19,13,.05),0 4px 14px rgba(23,19,13,.05);
   --shadow-md:0 8px 30px rgba(23,19,13,.09);
@@ -329,7 +329,7 @@ h1,h2,h3,h4 { font-family: var(--display); font-weight: 700; line-height: 1.02; 
 .mock-line .ic { width:26px; height:26px; border-radius:7px; display:grid; place-items:center; background: color-mix(in srgb, var(--accent) 14%, transparent); color:var(--accent); flex:none; }
 .mock-line .v { font-family: var(--mono); font-size:.82rem; font-variant-numeric: tabular-nums; color: var(--ink); }
 .mock-total { display:flex; justify-content:space-between; align-items:center; padding:.85rem 1rem; border-radius:12px; background: color-mix(in srgb, var(--accent) 12%, transparent); font-weight:600; }
-.mock-total .v { font-family: var(--mono); color: var(--accent); }
+.mock-total .v { font-family: var(--mono); color: var(--ink); }
 .mbar-track { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
 .mbar-fill { height:100%; border-radius:99px; background: var(--accent); width: 0; transition: width 1.2s var(--ease); }
 
