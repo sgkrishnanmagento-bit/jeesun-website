@@ -107,7 +107,7 @@ banner is courtesy, not obligation — delete it if you prefer.
 |---|---|---|
 | `banner-home.webp` |  Shop owner in her own stocked store | 6949788 |
 | `banner-school.webp` | Schoolgirls in uniform during a lesson | 3231358 |
-| `banner-jewellery.webp` | A gold necklace being fastened for a customer | 8396325 |
+| `banner-jewellery.webp` | A wall of gold bangles on display | 8886968 |
 | `banner-textile.webp` | Cloth merchant among his sarees | 40841168 |
 
 They are stock, not your customers. If you can photograph a real client shop —
