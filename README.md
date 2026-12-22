@@ -19,7 +19,7 @@ Marketing website for **JeeSun Technologies Pvt. Ltd**, showcasing three flagshi
 
 ```
 jeesun-website/
-├── index.html                      # Landing page (hero, products, platform, services, stats, why, process, contact)
+├── index.html                      # Landing page (lead-in, banner, products, compare, services, why, contact)
 ├── school-management.html          # Product deep-dive
 ├── jewellery-billing.html          # Product deep-dive
 ├── textile-shop-management.html    # Product deep-dive
@@ -28,26 +28,34 @@ jeesun-website/
 └── assets/
     ├── css/style.css               # Full design system (light + dark themes)
     ├── js/main.js                  # Theme toggle, scroll reveals, counters, hero canvas, form
+    ├── photos/                     # Licensed banner photography (Pexels)
+    ├── screens/                     # Real application screenshots (see below)
     └── logo/
-        ├── jeesun-logo.svg         # Original supplied logo (PNG data)
-        ├── jeesun-logo-source.png  # Honest copy of the original
-        ├── jeesun-logo.png         # Crest, charcoal, transparent bg
-        ├── jeesun-logo-white.png   # Crest, white (for dark backgrounds)
-        ├── jeesun-logo-blue.png    # Crest, brand blue
-        ├── jeesun-appicon.png      # White crest on blue squircle — used as nav/footer mark
-        └── jeesun-favicon.png      # Favicon (blue squircle)
+        ├── jeesun-logo.svg          # Original supplied logo (PNG data)
+        ├── jeesun-logo-source.png   # Honest copy of the original
+        ├── jeesun-logo.png          # Crest, charcoal, transparent bg
+        ├── jeesun-logo-white.png    # Crest, white (for dark backgrounds)
+        ├── jeesun-logo-blue.png     # Crest, brand blue
+        ├── jeesun-logo-lemon.png    # Crest, lemon gradient, transparent bg
+        ├── jeesun-appicon-lemon.png # Lemon crest on near-black squircle — the nav/footer mark
+        ├── jeesun-favicon-lemon.png # Favicon
+        ├── jeesun-appicon.png       # Previous mint-on-dark tile (kept; still used by brand.html)
+        ├── jeesun-favicon.png       # Previous favicon
+        ├── process_logo.py          # Original variant builder (hard-coded Mac path)
+        └── make_lemon.py            # Builds the three lemon marks from jeesun-logo-source.png
 ```
 
 ## Brand & design
 
-- **Logo:** the client's own **triangular crest** (interlocking blades around a central spear). Supplied as an image and processed into transparent black / white / brand-blue versions plus an app-icon tile and favicon. See `brand.html` for the full system: 10 variations + mockups. To regenerate the colour/tile variants from a new source image, re-run `process_logo.py`.
-- **Colour:** Deep Royal Blue `#155EEF` (primary) · Electric Cyan `#00B8FF` (secondary) · Sunrise Orange `#FF8A00` (accent) · Charcoal `#1B2433` / Graphite `#47536B` / White neutrals.
-- **Product hues:** `--school` `#16BD9A` · `--jewel` `#12A88A` · `--textile` `#2DD4BF` (set as `--accent` at the top of each product page). `--market` is kept as the old alias, still used by the hero strip gradient.
+- **Logo:** the client's own **triangular crest** (interlocking blades around a central spear). The site uses the **lemon** variants — `make_lemon.py` rebuilds all three from `jeesun-logo-source.png`. The earlier mint-on-dark tile is still in the folder and `brand.html` still documents the mint system, so that page needs its own pass before it matches the site.
+- **Colour:** lemon `#F2D024` with warm cream neutrals. **Lemon is a fill colour only** — at `#F2D024` on white it is about 1.6:1, far under any readable threshold. Anything that is *type* uses `--accent-ink` `#8A6E00` instead (`#EBD98A` in dark). If you add a rule that paints text with `var(--brand)` or `var(--saffron)`, it is wrong; use `var(--accent-ink)`.
+- **Dark slabs:** `--slab` / `--slab-ink` / `--slab-soft` / `--slab-accent` stay dark in **both** themes. Use them for the contact aside and the CTA band. They exist because those two blocks used `var(--ink)` as a background and `var(--band-paper)` as text, which collapsed to light-on-light in dark mode.
+- **Product hues:** `--school` `#A3860A` · `--jewel` `#8C7B1E` · `--textile` `#7D8A1C` (set as `--accent` at the top of each product page). These are deliberately dark golds, not lemon, because the product hue is used as **text** — product numbers, the "Explore →" links, chips, tick marks and bill totals. `--market` is kept as the old alias.
 - **Type (site):** Bricolage Grotesque (display), Hanken Grotesk (body), Space Mono (data/labels). Brand page wordmark uses Sora (geometric sans) + Inter.
 - **Themes:** light + dark, with a toggle (remembers your choice) and OS-preference support.
 - **No build step.** Pure HTML/CSS/JS.
 - **Colour tokens** live in `assets/css/style.css` in three places — `:root`, the `@media (prefers-color-scheme: dark)` block, and the explicit `:root[data-theme]` blocks. Change a colour in all three.
-- **Cache busting:** `style.css` is linked with `?v=12` on every page. Bump it on all pages together whenever the stylesheet changes.
+- **Cache busting:** `style.css` is linked with `?v=14` on every page, the favicon with `?v=4`. Bump them on all pages together whenever the stylesheet or mark changes.
 
 ## Run it
 
@@ -88,10 +96,29 @@ Captured at 1280px wide and saved as WebP (~48 KB each, 600 KB for all twelve).
 When a screen changes in a product, recapture it at the same width and keep the
 caption beside it true.
 
+### Photography
+
+The four banner photos in `assets/photos/` are from **Pexels**, under the
+[Pexels licence](https://www.pexels.com/license/): free for commercial use, no
+attribution required. The small "Photo: Pexels" credit in the corner of each
+banner is courtesy, not obligation — delete it if you prefer.
+
+| File | Shows | Pexels ID |
+|---|---|---|
+| `banner-home.webp` | Shopkeeper behind the counter of a general store | 35317008 |
+| `banner-school.webp` | Teacher with pupils in a classroom | 22616347 |
+| `banner-jewellery.webp` | Jeweller at the counter of a jewellery shop | 11179276 |
+| `banner-textile.webp` | Cloth merchant showing a saree to a customer | 40841172 |
+
+They are stock, not your customers. If you can photograph a real client shop —
+with their written permission — swap these out: same filenames, 1600×700, WebP
+at quality ~76, and nothing else needs to change.
+
 ## Before you go live — customise these
 
 - **Contact details:** replace `hello@jeesuntech.com` and `+91 98765 43210` (in every page footer + the contact section).
 - **Contact form:** currently client-side only (shows a confirmation, doesn't send). Wire `#demo-form` in `index.html` to your email service, Google Form, or CRM.
 - **Pricing:** the plan prices are illustrative placeholders — set your real figures. The *contents* of each tier now follow the real module boundaries, so only the numbers need changing.
-- **Logo:** real JeeSun mark is in `assets/logo/` and wired into the nav, footer and favicon. Export PNG/ICO from the SVGs if a platform needs raster.
+- **Office address:** the footer and contact block both say only "Tamil Nadu, India". Put the real registered address in.
+- **`brand.html`:** still documents the old mint/blue system. It needs updating to the lemon palette and the lemon marks.
 - **Domain / SEO:** update `<title>` and `<meta description>` per page as needed.
