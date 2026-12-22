@@ -135,7 +135,7 @@
       t += 0.005;
       ctx.clearRect(0, 0, w, h);
       // hairline grid
-      ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+      ctx.strokeStyle = 'rgba(51,46,14,0.06)';
       ctx.lineWidth = 1;
       for (var gx = 0; gx <= w; gx += Math.max(60, w / 14)) {
         ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
@@ -148,7 +148,7 @@
         var pulse = (Math.sin(t * 2 + n.ph) + 1) / 2;
         ctx.beginPath();
         ctx.arc(n.x, n.y, 1.1 + pulse * 1.2, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(45,212,191,' + (0.12 + pulse * 0.55) + ')';
+        ctx.fillStyle = 'rgba(163,134,10,' + (0.10 + pulse * 0.40) + ')';
         ctx.fill();
       }
       requestAnimationFrame(draw);
