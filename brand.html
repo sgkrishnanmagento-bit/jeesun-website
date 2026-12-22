@@ -11,7 +11,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --blue:#F2D024; --blue-2:#2B2914; --cyan:#FFE25C; --orange:#8F4E24;
+    --blue:#F2D024;        /* lemon FILL - never type */
+    --blue-ink:#8A6E00;    /* text-safe lemon - every type use */
+    --blue-2:#2B2914; --cyan:#FFE25C; --orange:#8F4E24;
     --charcoal:#2B2914; --graphite:#75735D; --paper:#FFFEF6; --card:#fff; --line:#EFEACE;
     --sora:'Sora',system-ui,sans-serif; --ui:'Inter',system-ui,sans-serif; --mono:'Space Mono',monospace;
   }
@@ -20,7 +22,7 @@
   h1,h2,h3,h4{font-family:var(--sora);font-weight:800;letter-spacing:-.02em;line-height:1.05}
   a{color:inherit;text-decoration:none}
   .wrap{width:100%;max-width:1160px;margin-inline:auto;padding-inline:clamp(20px,5vw,56px)}
-  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);font-weight:700}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--blue-ink);font-weight:700}
   section{padding-block:clamp(48px,7vw,96px)}
   .sec-title{font-size:clamp(1.7rem,3.4vw,2.6rem);margin:.7rem 0 .5rem}
   .sec-sub{color:var(--graphite);max-width:60ch;font-size:1.05rem}
@@ -31,14 +33,14 @@
   .lockup{display:inline-flex;align-items:center;gap:.55em}
   .lockup .mark{width:1.15em;height:1.15em;flex:none}
   .wordmark{font-family:var(--sora);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--charcoal)}
-  .wordmark .tld{color:var(--blue)}
+  .wordmark .tld{color:var(--blue-ink)}
 
   /* topbar */
   .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
     padding:.8rem clamp(20px,5vw,56px);background:rgba(246,248,252,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .topbar .lockup{font-size:1.35rem}
   .topbar a.back{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--graphite)}
-  .topbar a.back:hover{color:var(--blue)}
+  .topbar a.back:hover{color:var(--blue-ink)}
 
   /* hero */
   .hero{background:radial-gradient(120% 90% at 80% -10%,rgba(242,208,36,.16),transparent 55%),
@@ -49,7 +51,7 @@
   .hero .tag{color:#EBD98A;margin-top:1rem;font-size:clamp(1rem,2vw,1.3rem)}
   .hero .eyebrow{color:var(--cyan)}
   .pills{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:2rem}
-  .pill{border:1px solid rgba(255,255,255,.18);color:#BFE6D9;border-radius:999px;padding:.4em 1em;font-size:.82rem}
+  .pill{border:1px solid rgba(255,255,255,.18);color:#E2DEC9;border-radius:999px;padding:.4em 1em;font-size:.82rem}
 
   .grid{display:grid;gap:20px}
   .g2{grid-template-columns:repeat(2,1fr)}
@@ -91,17 +93,17 @@
   /* ===== MOCKUPS ===== */
   .mock{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
   .scene{aspect-ratio:16/11;display:grid;place-items:center;padding:26px;position:relative;overflow:hidden}
-  .scene.g1{background:linear-gradient(135deg,#FDF7DC,#d6efe6)}
-  .scene.g2{background:linear-gradient(135deg,#e2f6f0,#FAF7E6)}
-  .scene.g3{background:linear-gradient(135deg,#FDF7DC,#d9f0e6)}
+  .scene.g1{background:linear-gradient(135deg,#FDF7DC,#ECE9DB)}
+  .scene.g2{background:linear-gradient(135deg,#F3F1E8,#FAF7E6)}
+  .scene.g3{background:linear-gradient(135deg,#FDF7DC,#EDEBDE)}
   .scene.g4{background:linear-gradient(135deg,#2B2914,#0E0D06)}
-  .scene.g5{background:linear-gradient(135deg,#eef1f6,#e2e8f2)}
+  .scene.g5{background:linear-gradient(135deg,#F2F1E8,#EBE8D9)}
 
   /* macbook */
   .laptop{width:78%}
   .laptop .lid{background:#14130A;border:6px solid #38341C;border-radius:14px;padding:0;overflow:hidden;aspect-ratio:16/10}
-  .laptop .base{height:12px;background:linear-gradient(#c7cfdd,#9aa6bb);border-radius:0 0 12px 12px;width:112%;margin:-2px 0 0 -6%;position:relative}
-  .laptop .base::after{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:16%;height:4px;background:#7f8ba3;border-radius:0 0 6px 6px}
+  .laptop .base{height:12px;background:linear-gradient(#D4D0B0,#AAA68E);border-radius:0 0 12px 12px;width:112%;margin:-2px 0 0 -6%;position:relative}
+  .laptop .base::after{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:16%;height:4px;background:#908B6D;border-radius:0 0 6px 6px}
   .screen-site{height:100%;background:linear-gradient(180deg,#2B2914,#0E0D06);display:flex;flex-direction:column}
   .screen-site .bar{display:flex;align-items:center;gap:.4em;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.1)}
   .screen-site .bar .lockup{color:#fff;font-size:.8rem}
@@ -109,7 +111,7 @@
   .screen-site .body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 14px;gap:6px}
   .screen-site .h{font-family:var(--sora);font-weight:800;color:#fff;font-size:1rem;line-height:1.05}
   .screen-site .p{height:5px;width:60%;background:rgba(255,255,255,.22);border-radius:3px}
-  .screen-site .btn{margin-top:6px;align-self:flex-start;background:var(--orange);color:#3a1e00;font-size:.6rem;font-weight:700;padding:.35em .8em;border-radius:999px;font-family:var(--ui)}
+  .screen-site .btn{margin-top:6px;align-self:flex-start;background:var(--orange);color:#FFFEF6;font-size:.6rem;font-weight:700;padding:.35em .8em;border-radius:999px;font-family:var(--ui)}
 
   /* iphone */
   .phone{width:38%;aspect-ratio:9/19;background:#14130A;border:7px solid #38341C;border-radius:30px;padding:0;overflow:hidden;box-shadow:0 24px 50px -18px rgba(43,41,20,.5);position:relative}
@@ -133,7 +135,7 @@
   .glass{width:80%;aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.15));
     border:1px solid rgba(255,255,255,.6);backdrop-filter:blur(2px);display:grid;place-items:center;position:relative;box-shadow:inset 0 0 40px rgba(255,255,255,.4)}
   .glass::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 45%,transparent 55%);border-radius:10px}
-  .glass .lockup{font-size:1.9rem;color:#2B2914;position:relative}.glass .lockup .tld{color:var(--blue)}
+  .glass .lockup{font-size:1.9rem;color:#2B2914;position:relative}.glass .lockup .tld{color:var(--blue-ink)}
 
   /* id card */
   .idc{width:44%;aspect-ratio:2/3;background:#fff;border-radius:14px;box-shadow:0 18px 40px -16px rgba(43,41,20,.4);overflow:hidden;display:flex;flex-direction:column}
@@ -149,8 +151,8 @@
   .tee{width:70%}
   /* mug */
   .mug{width:58%;aspect-ratio:1.25/1;position:relative;display:flex}
-  .mug .body{flex:1;background:linear-gradient(180deg,# fff,#f0f3f9);background:#fff;border:1px solid #EFEACE;border-radius:10px 10px 14px 14px;display:grid;place-items:center;box-shadow:inset -18px 0 24px -18px rgba(0,0,0,.15)}
-  .mug .body .lockup{font-size:1.1rem;color:#2B2914}.mug .body .lockup .tld{color:var(--blue)}
+  .mug .body{flex:1;background:linear-gradient(180deg,# fff,#F4F3EB);background:#fff;border:1px solid #EFEACE;border-radius:10px 10px 14px 14px;display:grid;place-items:center;box-shadow:inset -18px 0 24px -18px rgba(0,0,0,.15)}
+  .mug .body .lockup{font-size:1.1rem;color:#2B2914}.mug .body .lockup .tld{color:var(--blue-ink)}
   .mug .handle{width:22%;border:9px solid #EFEACE;border-left:none;border-radius:0 40px 40px 0;margin:14% 0}
 
   /* dashboard */
@@ -161,7 +163,7 @@
   .dash .side .i.on{background:var(--cyan)}
   .dash .main{padding:12px}
   .dash .main .row{display:flex;gap:8px;margin-bottom:8px}
-  .dash .kpi{flex:1;height:42px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(180deg,#fff,#f7f9fd);position:relative}
+  .dash .kpi{flex:1;height:42px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(180deg,#fff,#F9F9F5);position:relative}
   .dash .kpi::after{content:"";position:absolute;left:8px;top:8px;width:34%;height:6px;border-radius:3px;background:var(--blue)}
   .dash .chart{height:90px;border:1px solid var(--line);border-radius:8px;background:
      linear-gradient(180deg,rgba(242,208,36,.14),transparent);position:relative;overflow:hidden}
@@ -170,20 +172,20 @@
 
   /* website header mock */
   .webhead{width:90%;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(43,41,20,.35)}
-  .webhead .chrome{display:flex;gap:6px;padding:9px 12px;background:#f2f5fa;border-bottom:1px solid var(--line)}
-  .webhead .chrome i{width:9px;height:9px;border-radius:50%;background:#cfd6e2}
-  .webhead .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+  .webhead .chrome{display:flex;gap:6px;padding:9px 12px;background:#F6F5EF;border-bottom:1px solid var(--line)}
+  .webhead .chrome i{width:9px;height:9px;border-radius:50%;background:#DBD6BB}
+  .webhead .nav{min-width:0;flex-wrap:wrap;row-gap:.3em;display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
   .webhead .nav .lockup{font-size:1.15rem}
   .webhead .nav .links{display:flex;gap:14px;color:var(--graphite);font-size:.72rem}
-  .webhead .nav .cta{background:var(--blue);color:#fff;font-size:.7rem;padding:.4em .9em;border-radius:999px}
+  .webhead .nav .cta{background:var(--blue);color:#2B2405;font-size:.7rem;padding:.4em .9em;border-radius:999px;white-space:nowrap;flex:none}
   .webhead .hero2{padding:22px 18px 30px;background:linear-gradient(180deg,#2B2914,#0E0D06)}
   .webhead .hero2 .h{font-family:var(--sora);font-weight:800;color:#fff;font-size:1.15rem;max-width:16ch;line-height:1.05}
   .webhead .hero2 .s{color:#EBD98A;font-size:.72rem;margin-top:6px}
 
-  footer{background:#14130A;color:#8B99B2;padding:36px 0;font-family:var(--mono);font-size:.78rem}
+  footer{background:#14130A;color:#9E997E;padding:36px 0;font-family:var(--mono);font-size:.78rem}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;align-items:center}
   footer .lockup{color:#fff;font-size:1.1rem}footer .lockup .tld{color:var(--cyan)}
-  .dl{display:inline-flex;gap:.5em;align-items:center;background:var(--blue);color:#fff;padding:.6em 1.1em;border-radius:999px;font-family:var(--ui);font-weight:600;font-size:.85rem;margin-top:1.4rem}
+  .dl{display:inline-flex;gap:.5em;align-items:center;background:var(--blue);color:#2B2405;padding:.6em 1.1em;border-radius:999px;font-family:var(--ui);font-weight:600;font-size:.85rem;margin-top:1.4rem}
 </style>
 </head>
 <body>
@@ -286,11 +288,11 @@
     </div>
     <div class="grid g3">
       <div class="swwrap"><div class="sw" style="background:#F2D024;color:#2B2405">PRIMARY</div><div class="swmeta"><b>Lemon</b><span>#F2D024 · rgb(242,208,36)</span><span style="opacity:.7">The brand fill. 1.5:1 on paper, so it never carries type.</span></div></div>
-      <div class="swwrap"><div class="sw" style="background:#8A6E00;color:#2B2914">PRIMARY</div><div class="swmeta"><b>Lemon ink</b><span>#8A6E00 · rgb(138,110,0)</span><span style="opacity:.7">The text-safe lemon. Use wherever the accent is type.</span></div></div>
-      <div class="swwrap"><div class="sw" style="background:#2B2914;color:#FAF4D6">SECONDARY</div><div class="swmeta"><b>Slab</b><span>#2B2914 · rgb(43,41,20)</span><span style="opacity:.7">The dark band behind headings, nav and footers.</span></div></div>
-      <div class="swwrap"><div class="sw" style="background:#2B2914;color:#FAF4D6">NEUTRAL</div><div class="swmeta"><b>Ink</b><span>#2B2914 · rgb(43,41,20)</span><span style="opacity:.7">Body and heading text.</span></div></div>
-      <div class="swwrap"><div class="sw" style="background:#75735D;color:#2B2914">NEUTRAL</div><div class="swmeta"><b>Stone</b><span>#75735D · rgb(117,115,93)</span><span style="opacity:.7">Secondary text, captions, helper lines.</span></div></div>
-      <div class="swwrap"><div class="sw" style="background:#FFFEF6;color:#2B2914;border-bottom:1px solid var(--line)">NEUTRAL</div><div class="swmeta"><b>Paper</b><span>#FFFEF6 · rgb(255,254,246)</span><span style="opacity:.7">The page behind everything.</span></div></div>
+      <div class="swwrap"><div class="sw" style="background:#8A6E00;color:#FFFEF6">PRIMARY</div><div class="swmeta"><b>Lemon ink</b><span>#8A6E00 · rgb(138,110,0)</span><span style="opacity:.7">The text-safe lemon. Use wherever the accent is type.</span></div></div>
+      <div class="swwrap"><div class="sw" style="background:#2B2914;color:#FFFEF6">SECONDARY</div><div class="swmeta"><b>Slab</b><span>#2B2914 · rgb(43,41,20)</span><span style="opacity:.7">The dark band behind headings, nav and footers.</span></div></div>
+      <div class="swwrap"><div class="sw" style="background:#2B2914;color:#FFFEF6">NEUTRAL</div><div class="swmeta"><b>Ink</b><span>#2B2914 · rgb(43,41,20)</span><span style="opacity:.7">Body and heading text.</span></div></div>
+      <div class="swwrap"><div class="sw" style="background:#75735D;color:#FFFEF6">NEUTRAL</div><div class="swmeta"><b>Stone</b><span>#75735D · rgb(117,115,93)</span><span style="opacity:.7">Secondary text, captions, helper lines.</span></div></div>
+      <div class="swwrap"><div class="sw" style="background:#FFFEF6;color:#2B2405;border-bottom:1px solid var(--line)">NEUTRAL</div><div class="swmeta"><b>Paper</b><span>#FFFEF6 · rgb(255,254,246)</span><span style="opacity:.7">The page behind everything.</span></div></div>
     </div>
   </div>
 </section>
@@ -305,13 +307,13 @@
     </div>
     <div class="grid g2">
       <div class="specimen">
-        <div style="font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:10px">Display / Wordmark — Sora</div>
+        <div style="font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-ink);margin-bottom:10px">Display / Wordmark — Sora</div>
         <div class="scale" style="font-size:3.4rem;font-weight:800">JeeSun</div>
         <div class="scale" style="font-size:1.6rem;font-weight:700;margin-top:8px">Aa Bb Cc Dd Ee</div>
         <div class="glyphs" style="margin-top:14px">A B C D E F G H I J K L M<br>N O P Q R S T U V W X Y Z<br>0 1 2 3 4 5 6 7 8 9</div>
       </div>
       <div class="specimen">
-        <div style="font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:10px">Text / UI — Inter</div>
+        <div style="font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-ink);margin-bottom:10px">Text / UI — Inter</div>
         <p style="font-size:1.15rem;font-weight:600;color:var(--charcoal)">Intelligent software, engineered for how the world actually works.</p>
         <p style="color:var(--graphite);margin-top:10px">The quick brown fox jumps over the lazy dog. Regular and medium weights keep interfaces calm, scannable and trustworthy at every size — from dense data tables to marketing headlines.</p>
         <p style="font-family:var(--mono);font-size:.8rem;color:var(--graphite);margin-top:12px">Space Mono · labels &amp; data · 0123456789</p>
@@ -385,7 +387,7 @@
       <!-- tshirt -->
       <div class="mock"><div class="scene g4">
         <svg class="tee" viewBox="0 0 200 180">
-          <path d="M60 20 L40 34 L20 60 L38 74 L48 64 L48 160 L152 160 L152 64 L162 74 L180 60 L160 34 L140 20 L120 30 Q100 46 80 30 Z" fill="#12203c" stroke="#24344f" stroke-width="2"/>
+          <path d="M60 20 L40 34 L20 60 L38 74 L48 64 L48 160 L152 160 L152 64 L162 74 L180 60 L160 34 L140 20 L120 30 Q100 46 80 30 Z" fill="#222118" stroke="#363426" stroke-width="2"/>
           <g transform="translate(84,64) scale(.28)"><use href="#jmark-mono"/></g>
           <text x="118" y="80" font-family="Sora,sans-serif" font-weight="800" font-size="15" fill="#fff">JeeSun</text>
         </svg>
