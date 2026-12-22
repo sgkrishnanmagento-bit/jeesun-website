@@ -66,6 +66,8 @@ Product claims on this site are deliberately limited to what the three repos act
 - **Jewellery:** no live market rate feed (rates are entered per metal/purity with an effective date), no HUID or hallmark field, no old-gold exchange, no savings schemes, no repair/karigar jobs, no stone-and-diamond valuation, no barcode tag printing.
 - **School:** messages are composed and queued in a communication log; no SMS, email or WhatsApp gateway is wired up yet, and the parent-portal payment is a mock. Both are implementation-time integrations.
 - **Textile:** offline billing and synchronisation (modules 18–19) are built but switched off, and the GST report is a summary of the shop's own documents, not a GSTR-1 or GSTR-3B.
+- **Textile, counters:** there is no counter entity in that codebase — "counter" is only language for the POS screen. Its tiers therefore count **user accounts**, not counters. js-jewellery *does* have one (`counter.model.js`, `counterId` on sales), so the jewellery tiers may keep counting counters.
+- **Across all three:** nothing enforces a pricing tier. The tiers are sales packaging; what limits a client today is per-module role permissions, and those are applied in the browser's menu, not the API. Consolidated reporting across several shops is not built either — every query in the textile app is tenant-scoped.
 
 If a repo gains one of these, update the matching page and this list together.
 
