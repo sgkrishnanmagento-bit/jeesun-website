@@ -597,6 +597,18 @@ h1,h2,h3,h4 { font-family: var(--display); font-weight: 700; line-height: 1.02; 
   .ft-grid { grid-template-columns: 1fr 1fr; }
   .hero-meta { gap: 1.4rem; }
   .price.featured { transform: none; }
+
+  /*
+   * The nav overflows below ~420px: logo, theme toggle, a 137px "Book a demo"
+   * and the burger come to 421px inside a 375px viewport, which gave the whole
+   * site a horizontal scroll on a phone.
+   *
+   * The demo button is the one that goes. It is not lost: it is in the burger
+   * menu and again in the page body, usually twice. The toggle and the burger
+   * stay, because they are the only way to reach the theme and the navigation.
+   */
+  .nav-actions .btn-accent { display: none; }
+  .nav.open .nav-links .btn-accent { display: flex; justify-content: center; margin-top: .6rem; }
 }
 
 /* ---------- Responsive: new components ---------- */
