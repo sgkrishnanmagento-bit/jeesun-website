@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- jds-allow-file: the brand guidelines page - showing the palette, with its hex values, is what this page is for -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -11,10 +12,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --blue:#F2D024;        /* lemon FILL - never type */
-    --blue-ink:#8A6E00;    /* text-safe lemon - every type use */
-    --blue-2:#2B2914; --cyan:#FFE25C; --orange:#8F4E24;
-    --charcoal:#2B2914; --graphite:#75735D; --paper:#FFFEF6; --card:#fff; --line:#EFEACE;
+    /* The names here are the palette's own. They used to be --brand, --brand-2
+       and so on: the VALUES were corrected when the palette moved to lemon
+       but the names were left behind, so this page - the one page whose job
+       is to tell people what the colours are called - was calling lemon
+       "cyan" and ink "blue-2". */
+    --brand:#F2D024;       /* lemon FILL - never type */
+    --brand-ink:#8A6E00;   /* text-safe lemon - every type use */
+    --slab:#2B2914; --brand-2:#FFE25C; --tap:#8F4E24;
+    --charcoal:#2B2914; --graphite:#73715B; --paper:#FFFEF6; --card:#fff; --line:#EFEACE;
     --sora:'Sora',system-ui,sans-serif; --ui:'Inter',system-ui,sans-serif; --mono:'Space Mono',monospace;
   }
   *{box-sizing:border-box;margin:0}
@@ -22,7 +28,7 @@
   h1,h2,h3,h4{font-family:var(--sora);font-weight:800;letter-spacing:-.02em;line-height:1.05}
   a{color:inherit;text-decoration:none}
   .wrap{width:100%;max-width:1160px;margin-inline:auto;padding-inline:clamp(20px,5vw,56px)}
-  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--blue-ink);font-weight:700}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brand-ink);font-weight:700}
   section{padding-block:clamp(48px,7vw,96px)}
   .sec-title{font-size:clamp(1.7rem,3.4vw,2.6rem);margin:.7rem 0 .5rem}
   .sec-sub{color:var(--graphite);max-width:60ch;font-size:1.05rem}
@@ -32,15 +38,23 @@
   .mark{display:block}
   .lockup{display:inline-flex;align-items:center;gap:.55em}
   .lockup .mark{width:1.15em;height:1.15em;flex:none}
+  /* The wordmark names its own colour, so it does NOT inherit the white that
+     .lockup sets on a dark surface: inside the dark mockups "Jee" was painted
+     --charcoal on a --charcoal screen - 1.00:1, exactly invisible - while
+     "Sun" stayed lemon. Every dark surface here re-states both halves. */
   .wordmark{font-family:var(--sora);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--charcoal)}
-  .wordmark .tld{color:var(--blue-ink)}
+  .wordmark .tld{color:var(--brand-ink)}
+  .screen-site .wordmark, .bcard.front .wordmark, .idc .top .wordmark,
+  footer .wordmark, .tile.dark .wordmark, .phone .wordmark{color:#FFFEF6}
+  .screen-site .wordmark .tld, .bcard.front .wordmark .tld, .idc .top .wordmark .tld,
+  footer .wordmark .tld, .tile.dark .wordmark .tld, .phone .wordmark .tld{color:var(--brand-2)}
 
   /* topbar */
   .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
-    padding:.8rem clamp(20px,5vw,56px);background:rgba(246,248,252,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    padding:.8rem clamp(20px,5vw,56px);background:rgba(255,254,246,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .topbar .lockup{font-size:1.35rem}
   .topbar a.back{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--graphite)}
-  .topbar a.back:hover{color:var(--blue-ink)}
+  .topbar a.back:hover{color:var(--brand-ink)}
 
   /* hero */
   .hero{background:radial-gradient(120% 90% at 80% -10%,rgba(242,208,36,.16),transparent 55%),
@@ -49,7 +63,7 @@
   .hero .big{width:min(210px,42vw);height:auto;margin:0 auto 1.6rem;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}
   .hero h1{font-size:clamp(2.6rem,7vw,5rem);color:#fff}
   .hero .tag{color:#EBD98A;margin-top:1rem;font-size:clamp(1rem,2vw,1.3rem)}
-  .hero .eyebrow{color:var(--cyan)}
+  .hero .eyebrow{color:var(--brand-2)}
   .pills{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:2rem}
   .pill{border:1px solid rgba(255,255,255,.18);color:#E2DEC9;border-radius:999px;padding:.4em 1em;font-size:.82rem}
 
@@ -101,17 +115,23 @@
 
   /* macbook */
   .laptop{width:78%}
-  .laptop .lid{background:#14130A;border:6px solid #38341C;border-radius:14px;padding:0;overflow:hidden;aspect-ratio:16/10}
+  /* The lid keeps a 16/10 aspect ratio, so its HEIGHT is set by the column
+     width. Its contents used to be sized in rem and px, which do not shrink
+     with it: at 320px the lid was ~103px tall and the mock's "Book a demo"
+     button fell 30px past the bottom edge, where overflow:hidden cut it off.
+     Sizing the contents in cqw - a share of the lid's own width - keeps the
+     composition identical at every width instead. */
+  .laptop .lid{background:#14130A;border:6px solid #38341C;border-radius:14px;padding:0;overflow:hidden;aspect-ratio:16/10;container-type:inline-size}
   .laptop .base{height:12px;background:linear-gradient(#D4D0B0,#AAA68E);border-radius:0 0 12px 12px;width:112%;margin:-2px 0 0 -6%;position:relative}
   .laptop .base::after{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:16%;height:4px;background:#908B6D;border-radius:0 0 6px 6px}
   .screen-site{height:100%;background:linear-gradient(180deg,#2B2914,#0E0D06);display:flex;flex-direction:column}
-  .screen-site .bar{display:flex;align-items:center;gap:.4em;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.1)}
-  .screen-site .bar .lockup{color:#fff;font-size:.8rem}
-  .screen-site .bar .lockup .tld{color:var(--cyan)}
-  .screen-site .body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 14px;gap:6px}
-  .screen-site .h{font-family:var(--sora);font-weight:800;color:#fff;font-size:1rem;line-height:1.05}
-  .screen-site .p{height:5px;width:60%;background:rgba(255,255,255,.22);border-radius:3px}
-  .screen-site .btn{margin-top:6px;align-self:flex-start;background:var(--orange);color:#FFFEF6;font-size:.6rem;font-weight:700;padding:.35em .8em;border-radius:999px;font-family:var(--ui)}
+  .screen-site .bar{display:flex;align-items:center;gap:.4em;padding:2.6cqw 4cqw;border-bottom:1px solid rgba(255,255,255,.1)}
+  .screen-site .bar .lockup{color:#fff;font-size:4.2cqw}
+  .screen-site .bar .lockup .tld{color:var(--brand-2)}
+  .screen-site .body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 4.6cqw;gap:2cqw}
+  .screen-site .h{font-family:var(--sora);font-weight:800;color:#fff;font-size:5.3cqw;line-height:1.05}
+  .screen-site .p{height:1.7cqw;width:60%;background:rgba(255,255,255,.22);border-radius:3px}
+  .screen-site .btn{margin-top:2cqw;align-self:flex-start;background:var(--tap);color:#FFFEF6;font-size:3.2cqw;font-weight:700;padding:.35em .8em;border-radius:999px;font-family:var(--ui)}
 
   /* iphone */
   .phone{width:38%;aspect-ratio:9/19;background:#14130A;border:7px solid #38341C;border-radius:30px;padding:0;overflow:hidden;box-shadow:0 24px 50px -18px rgba(43,41,20,.5);position:relative}
@@ -123,7 +143,7 @@
   /* business card */
   .bcard{width:74%;aspect-ratio:1.75/1;border-radius:12px;box-shadow:0 18px 40px -16px rgba(43,41,20,.4);position:relative;overflow:hidden}
   .bcard.front{background:linear-gradient(140deg,#2B2914,#8F4E24);display:flex;align-items:center;justify-content:center}
-  .bcard.front .lockup{color:#fff;font-size:1.5rem}.bcard.front .lockup .tld{color:var(--cyan)}
+  .bcard.front .lockup{color:#fff;font-size:1.5rem}.bcard.front .lockup .tld{color:var(--brand-2)}
   .bcard.back{background:#fff;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between}
   .bcard.back .top{display:flex;justify-content:space-between;align-items:flex-start}
   .bcard.back .mark{width:26px}
@@ -135,16 +155,16 @@
   .glass{width:80%;aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.15));
     border:1px solid rgba(255,255,255,.6);backdrop-filter:blur(2px);display:grid;place-items:center;position:relative;box-shadow:inset 0 0 40px rgba(255,255,255,.4)}
   .glass::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 45%,transparent 55%);border-radius:10px}
-  .glass .lockup{font-size:1.9rem;color:#2B2914;position:relative}.glass .lockup .tld{color:var(--blue-ink)}
+  .glass .lockup{font-size:1.9rem;color:#2B2914;position:relative}.glass .lockup .tld{color:var(--brand-ink)}
 
   /* id card */
   .idc{width:44%;aspect-ratio:2/3;background:#fff;border-radius:14px;box-shadow:0 18px 40px -16px rgba(43,41,20,.4);overflow:hidden;display:flex;flex-direction:column}
   .idc .top{background:linear-gradient(135deg,#2B2914,#0E0D06);padding:12px;display:flex;align-items:center;gap:.4em}
-  .idc .top .lockup{color:#fff;font-size:.72rem}.idc .top .lockup .tld{color:var(--cyan)}
+  .idc .top .lockup{color:#fff;font-size:.72rem}.idc .top .lockup .tld{color:var(--brand-2)}
   .idc .photo{width:52%;aspect-ratio:1;border-radius:50%;background:linear-gradient(#FDF7DC,#EAE8D8);margin:14px auto 8px;border:3px solid #FAF7E6}
   .idc .who{text-align:center;font-family:var(--sora);font-weight:700;font-size:.8rem}
   .idc .role2{text-align:center;color:var(--graphite);font-size:.6rem;font-family:var(--mono);margin-bottom:auto}
-  .idc .strip{background:var(--orange);height:8px;margin-top:8px}
+  .idc .strip{background:var(--tap);height:8px;margin-top:8px}
   .idc .barcode{height:20px;margin:8px 14px;background:repeating-linear-gradient(90deg,#2B2914 0 2px,#fff 2px 4px)}
 
   /* tshirt */
@@ -152,7 +172,7 @@
   /* mug */
   .mug{width:58%;aspect-ratio:1.25/1;position:relative;display:flex}
   .mug .body{flex:1;background:linear-gradient(180deg,# fff,#F4F3EB);background:#fff;border:1px solid #EFEACE;border-radius:10px 10px 14px 14px;display:grid;place-items:center;box-shadow:inset -18px 0 24px -18px rgba(0,0,0,.15)}
-  .mug .body .lockup{font-size:1.1rem;color:#2B2914}.mug .body .lockup .tld{color:var(--blue-ink)}
+  .mug .body .lockup{font-size:1.1rem;color:#2B2914}.mug .body .lockup .tld{color:var(--brand-ink)}
   .mug .handle{width:22%;border:9px solid #EFEACE;border-left:none;border-radius:0 40px 40px 0;margin:14% 0}
 
   /* dashboard */
@@ -160,15 +180,15 @@
   .dash .side{background:#0E0D06;display:flex;flex-direction:column;align-items:center;padding-top:12px;gap:14px}
   .dash .side .mark{width:26px}
   .dash .side .i{width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.12)}
-  .dash .side .i.on{background:var(--cyan)}
+  .dash .side .i.on{background:var(--brand-2)}
   .dash .main{padding:12px}
   .dash .main .row{display:flex;gap:8px;margin-bottom:8px}
   .dash .kpi{flex:1;height:42px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(180deg,#fff,#F9F9F5);position:relative}
-  .dash .kpi::after{content:"";position:absolute;left:8px;top:8px;width:34%;height:6px;border-radius:3px;background:var(--blue)}
+  .dash .kpi::after{content:"";position:absolute;left:8px;top:8px;width:34%;height:6px;border-radius:3px;background:var(--brand)}
   .dash .chart{height:90px;border:1px solid var(--line);border-radius:8px;background:
      linear-gradient(180deg,rgba(242,208,36,.14),transparent);position:relative;overflow:hidden}
   .dash .chart::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;
-     background:linear-gradient(90deg,var(--blue),var(--cyan));clip-path:polygon(0 80%,15% 60%,30% 70%,45% 40%,60% 52%,75% 25%,90% 40%,100% 20%,100% 100%,0 100%);opacity:.85}
+     background:linear-gradient(90deg,var(--brand),var(--brand-2));clip-path:polygon(0 80%,15% 60%,30% 70%,45% 40%,60% 52%,75% 25%,90% 40%,100% 20%,100% 100%,0 100%);opacity:.85}
 
   /* website header mock */
   .webhead{width:90%;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(43,41,20,.35)}
@@ -177,15 +197,15 @@
   .webhead .nav{min-width:0;flex-wrap:wrap;row-gap:.3em;display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
   .webhead .nav .lockup{font-size:1.15rem}
   .webhead .nav .links{display:flex;gap:14px;color:var(--graphite);font-size:.72rem}
-  .webhead .nav .cta{background:var(--blue);color:#2B2405;font-size:.7rem;padding:.4em .9em;border-radius:999px;white-space:nowrap;flex:none}
+  .webhead .nav .cta{background:var(--brand);color:#2B2405;font-size:.7rem;padding:.4em .9em;border-radius:999px;white-space:nowrap;flex:none}
   .webhead .hero2{padding:22px 18px 30px;background:linear-gradient(180deg,#2B2914,#0E0D06)}
   .webhead .hero2 .h{font-family:var(--sora);font-weight:800;color:#fff;font-size:1.15rem;max-width:16ch;line-height:1.05}
   .webhead .hero2 .s{color:#EBD98A;font-size:.72rem;margin-top:6px}
 
   footer{background:#14130A;color:#9E997E;padding:36px 0;font-family:var(--mono);font-size:.78rem}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;align-items:center}
-  footer .lockup{color:#fff;font-size:1.1rem}footer .lockup .tld{color:var(--cyan)}
-  .dl{display:inline-flex;gap:.5em;align-items:center;background:var(--blue);color:#2B2405;padding:.6em 1.1em;border-radius:999px;font-family:var(--ui);font-weight:600;font-size:.85rem;margin-top:1.4rem}
+  footer .lockup{color:#fff;font-size:1.1rem}footer .lockup .tld{color:var(--brand-2)}
+  .dl{display:inline-flex;gap:.5em;align-items:center;background:var(--brand);color:#2B2405;padding:.6em 1.1em;border-radius:999px;font-family:var(--ui);font-weight:600;font-size:.85rem;margin-top:1.4rem}
 </style>
 </head>
 <body>
@@ -229,9 +249,9 @@
     <div class="construct">
       <div class="stage"><svg viewBox="0 0 120 120"><use href="#jmark"/></svg></div>
       <div class="meaning">
-        <div class="row"><span class="dot" style="background:var(--blue)"></span><div><h4>Strength &amp; trust</h4><p>The shield-like triangle signals stability and protection — a company you can build on.</p></div></div>
-        <div class="row"><span class="dot" style="background:var(--cyan)"></span><div><h4>Precision &amp; intelligence</h4><p>Interlocking blades cut with engineered exactness — sharp, deliberate, technical.</p></div></div>
-        <div class="row"><span class="dot" style="background:var(--orange)"></span><div><h4>Momentum &amp; ambition</h4><p>The central spear thrusts up and down at once — energy, drive and forward progress.</p></div></div>
+        <div class="row"><span class="dot" style="background:var(--brand)"></span><div><h4>Strength &amp; trust</h4><p>The shield-like triangle signals stability and protection — a company you can build on.</p></div></div>
+        <div class="row"><span class="dot" style="background:var(--brand-2)"></span><div><h4>Precision &amp; intelligence</h4><p>Interlocking blades cut with engineered exactness — sharp, deliberate, technical.</p></div></div>
+        <div class="row"><span class="dot" style="background:var(--tap)"></span><div><h4>Momentum &amp; ambition</h4><p>The central spear thrusts up and down at once — energy, drive and forward progress.</p></div></div>
         <div class="row"><span class="dot" style="background:var(--charcoal)"></span><div><h4>One colour, any surface</h4><p>Monochrome by design — renders in brand lemon, solid black or reversed white, from a favicon to a signboard.</p></div></div>
       </div>
     </div>
@@ -251,7 +271,7 @@
       <!-- 1 full / primary light -->
       <div class="card"><div class="tile grid-bg"><span class="lockup" style="font-size:1.8rem"><svg class="mark" viewBox="0 0 120 120"><use href="#jmark"/></svg><span class="wordmark">Jee<span class="tld">Sun</span></span></span></div><div class="cap">01 · Primary — light</div></div>
       <!-- 2 dark background -->
-      <div class="card"><div class="tile dark"><span class="lockup" style="font-size:1.8rem"><svg class="mark" viewBox="0 0 120 120"><use href="#jmark"/></svg><span class="wordmark" style="color:#fff">Jee<span class="tld" style="color:var(--cyan)">Sun</span></span></span></div><div class="cap">02 · Primary — dark</div></div>
+      <div class="card"><div class="tile dark"><span class="lockup" style="font-size:1.8rem"><svg class="mark" viewBox="0 0 120 120"><use href="#jmark"/></svg><span class="wordmark" style="color:#fff">Jee<span class="tld" style="color:var(--brand-2)">Sun</span></span></span></div><div class="cap">02 · Primary — dark</div></div>
       <!-- 3 horizontal -->
       <div class="card"><div class="tile"><span class="lockup" style="font-size:1.55rem"><svg class="mark" viewBox="0 0 120 120"><use href="#jmark"/></svg><span class="wordmark">Jee<span class="tld">Sun</span></span></span></div><div class="cap">03 · Horizontal lockup</div></div>
       <!-- 4 vertical -->
@@ -291,7 +311,7 @@
       <div class="swwrap"><div class="sw" style="background:#8A6E00;color:#FFFEF6">PRIMARY</div><div class="swmeta"><b>Lemon ink</b><span>#8A6E00 · rgb(138,110,0)</span><span style="opacity:.7">The text-safe lemon. Use wherever the accent is type.</span></div></div>
       <div class="swwrap"><div class="sw" style="background:#2B2914;color:#FFFEF6">SECONDARY</div><div class="swmeta"><b>Slab</b><span>#2B2914 · rgb(43,41,20)</span><span style="opacity:.7">The dark band behind headings, nav and footers.</span></div></div>
       <div class="swwrap"><div class="sw" style="background:#2B2914;color:#FFFEF6">NEUTRAL</div><div class="swmeta"><b>Ink</b><span>#2B2914 · rgb(43,41,20)</span><span style="opacity:.7">Body and heading text.</span></div></div>
-      <div class="swwrap"><div class="sw" style="background:#75735D;color:#FFFEF6">NEUTRAL</div><div class="swmeta"><b>Stone</b><span>#75735D · rgb(117,115,93)</span><span style="opacity:.7">Secondary text, captions, helper lines.</span></div></div>
+      <div class="swwrap"><div class="sw" style="background:#73715B;color:#FFFEF6">NEUTRAL</div><div class="swmeta"><b>Stone</b><span>#73715B · rgb(117,115,93)</span><span style="opacity:.7">Secondary text, captions, helper lines.</span></div></div>
       <div class="swwrap"><div class="sw" style="background:#FFFEF6;color:#2B2405;border-bottom:1px solid var(--line)">NEUTRAL</div><div class="swmeta"><b>Paper</b><span>#FFFEF6 · rgb(255,254,246)</span><span style="opacity:.7">The page behind everything.</span></div></div>
     </div>
   </div>
@@ -307,13 +327,13 @@
     </div>
     <div class="grid g2">
       <div class="specimen">
-        <div style="font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-ink);margin-bottom:10px">Display / Wordmark — Sora</div>
+        <div style="font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-ink);margin-bottom:10px">Display / Wordmark — Sora</div>
         <div class="scale" style="font-size:3.4rem;font-weight:800">JeeSun</div>
         <div class="scale" style="font-size:1.6rem;font-weight:700;margin-top:8px">Aa Bb Cc Dd Ee</div>
         <div class="glyphs" style="margin-top:14px">A B C D E F G H I J K L M<br>N O P Q R S T U V W X Y Z<br>0 1 2 3 4 5 6 7 8 9</div>
       </div>
       <div class="specimen">
-        <div style="font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-ink);margin-bottom:10px">Text / UI — Inter</div>
+        <div style="font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-ink);margin-bottom:10px">Text / UI — Inter</div>
         <p style="font-size:1.15rem;font-weight:600;color:var(--charcoal)">Intelligent software, engineered for how the world actually works.</p>
         <p style="color:var(--graphite);margin-top:10px">The quick brown fox jumps over the lazy dog. Regular and medium weights keep interfaces calm, scannable and trustworthy at every size — from dense data tables to marketing headlines.</p>
         <p style="font-family:var(--mono);font-size:.8rem;color:var(--graphite);margin-top:12px">Space Mono · labels &amp; data · 0123456789</p>

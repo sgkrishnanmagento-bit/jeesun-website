@@ -1,3 +1,4 @@
+// jds-allow-file: canvas strokes cannot read a CSS custom property, so the two tints are given as values
 /* ============================================================
    APGK Software Solutions — interactions
    ============================================================ */
